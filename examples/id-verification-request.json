@@ -1,0 +1,32 @@
+{
+  "transactionId": "REPLACE-WITH-A-FRESH-UUID-PER-REQUEST",
+  "callbackUrl": "https://example.com/webhooks/atop/id-verification",
+  "firstName": "JOHN",
+  "middleName": "MICHAEL",
+  "lastName": "DOE",
+  "suffix": "JR",
+  "dateOfBirth": "1985-03-22",
+  "address1": "123 MAIN ST",
+  "address2": "APT 4B",
+  "city": "LOS ANGELES",
+  "state": "CA",
+  "zipCode": "90210",
+  "zip4": "1234",
+  "verifiers": {
+    "dmv": {
+      "documentCountry": "US",
+      "documentCategory": "DL",
+      "documentJurisdiction": "CA",
+      "documentNumber": "D12345678",
+      "issueDate": "2020-01-15",
+      "expiryDate": "2025-01-15",
+      "eyeColor": "BRO",
+      "height": "510",
+      "weight": "180",
+      "sex": "M"
+    },
+    "mno": {
+      "phoneNumber": "+12025551234"
+    }
+  }
+}

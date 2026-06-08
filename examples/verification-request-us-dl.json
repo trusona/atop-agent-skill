@@ -1,0 +1,6 @@
+{
+  "documentType": "US_CA_DL",
+  "requestedMessages": [
+    { "channel": "SMS", "phoneNumber": "+14807474912" }
+  ]
+}

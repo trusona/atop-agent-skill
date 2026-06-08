@@ -1,0 +1,15 @@
+{
+  "documentType": "US_CA_DL",
+  "requestedMessages": [
+    { "channel": "SMS", "phoneNumber": "+12025551234" }
+  ],
+  "subject": {
+    "firstName": "Susan",
+    "lastName": "O'Brien",
+    "dateOfBirth": "03/14/1990",
+    "city": "San Francisco",
+    "state": "CA",
+    "country": "US"
+  },
+  "callbackUrl": "https://example.com/webhooks/atop/verification"
+}

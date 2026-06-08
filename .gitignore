@@ -1,0 +1,14 @@
+# Secrets — never commit the Bearer token or any local credentials
+.env
+.env.*
+*.token
+*.jwt
+secrets/
+
+# OS / editor cruft
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+docs/
