@@ -28,7 +28,8 @@ Source of truth: [`../openapi/id-verification-api.yaml`](../openapi/id-verificat
 - Identity fields: `firstName`, `middleName`, `lastName`, `suffix`,
   `dateOfBirth` (**YYYY-MM-DD**), `address1`, `address2`, `city`, `state`
   (`^[A-Z]{2}$`), `zipCode` (`^\d{5}$`), `zip4` (`^\d{4}$`).
-- `callbackUrl` — optional webhook for completion.
+- `callbackUrl` — optional webhook for completion; use it as a signal and
+  re-fetch authenticated results, as described in [webhooks.md](webhooks.md).
 - `agent` — optional agent email; defaults to a system agent.
 
 See [`../examples/id-verification-request.json`](../examples/id-verification-request.json).

@@ -41,6 +41,12 @@ export ATOP_BASE_URL='https://authcloud.trusona.net'   # optional; this is the d
 Requirements: `bash`, `curl`, `jq`. The token is read only into the
 `Authorization` header and is never written to disk. See [reference/auth.md](reference/auth.md).
 
+Run local validation before using a live token:
+
+```bash
+scripts/doctor.sh
+```
+
 ## Quickstart
 
 ```bash
@@ -52,11 +58,16 @@ atop_curl GET "/api/v1/verifications?since=2024-01-01T00:00:00Z" | jq 'length'
 scripts/create-verification.sh examples/verification-request.json
 scripts/poll-verification.sh <id-from-previous-step>
 scripts/get-results.sh <id> --all
+scripts/list-verifications.sh --since 2026-06-01 --count 25
 
 # 2. Or run a DMV/MNO driver-license ID match
 scripts/id-verify.sh examples/id-verification-request.json
 scripts/poll-id-verification.sh <id-from-previous-step>
 ```
+
+For event-driven workflows, set `callbackUrl` on the create request and use the
+callback as a signal to re-fetch authenticated results; see
+[`reference/webhooks.md`](reference/webhooks.md).
 
 Every script supports `--help`. Start from [`SKILL.md`](SKILL.md) for the full
 intent → script map.

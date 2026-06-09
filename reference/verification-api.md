@@ -41,7 +41,8 @@ Only `documentType` is **required**. Common optional fields:
   - `{ "channel": "COPY" }` (returns a shareable copy)
 - `subject` — expected identity to match against the scan: `firstName`, `lastName`,
   `dateOfBirth` (**MM/DD/YYYY**), `city`, `state`, `country` (ISO 3166-1 alpha-2).
-- `callbackUrl` — webhook for completion (alternative to polling).
+- `callbackUrl` — webhook for completion (alternative to polling); use it as a
+  signal and re-fetch authenticated results, as described in [webhooks.md](webhooks.md).
 
 `agentEmailAddress` is server-derived; any client value is ignored.
 
@@ -79,3 +80,4 @@ risk + verifier-match summary; to see these other fields, `GET
 - `scripts/poll-verification.sh <id> [interval] [max]` → polls until resolved, prints
   `status` + `overallRisk` + per-verifier match data.
 - `scripts/get-results.sh <id> [--document|--unmasked|--images|--risk|--verifiers|--all]`.
+- `scripts/list-verifications.sh --since <timestamp-or-id> [--until <timestamp>] [--count <n>] [--page <n>] [--json]`.
