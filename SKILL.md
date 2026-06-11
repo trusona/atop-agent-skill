@@ -27,7 +27,8 @@ export ATOP_BASE_URL='https://authcloud.trusona.net'   # optional; this is defau
 ```
 
 Requires `bash`, `curl`, `jq`. Full detail: [reference/auth.md](reference/auth.md).
-Smoke-test it: `scripts/get-results.sh --help` or run the snippet in auth.md.
+Smoke-test it: `scripts/doctor.sh` for local checks, or
+`scripts/doctor.sh --connectivity` once `ATOP_TOKEN` is set.
 
 ## Pick your workflow
 
@@ -36,8 +37,10 @@ Smoke-test it: `scripts/get-results.sh --help` or run the snippet in auth.md.
 | Create an ID verification (scan + DMV/MNO + SMS/email link) | `scripts/create-verification.sh examples/verification-request.json` | [verification-api.md](reference/verification-api.md) |
 | Wait for that verification to resolve, see risk + per-verifier match data | `scripts/poll-verification.sh <id>` | [verification-api.md](reference/verification-api.md) |
 | Pull documents / images / risk scores / verifier match data | `scripts/get-results.sh <id> --all` | [verification-api.md](reference/verification-api.md) |
+| List recent verifications without hand-writing the required `since` query | `scripts/list-verifications.sh --since 2026-06-01` | [verification-api.md](reference/verification-api.md) |
 | Match supplied identity data against DMV/MNO records | `scripts/id-verify.sh examples/id-verification-request.json` | [id-verification-api.md](reference/id-verification-api.md) |
 | Wait for that ID match, see per-field results | `scripts/poll-id-verification.sh <id>` | [id-verification-api.md](reference/id-verification-api.md) |
+| Use callbacks instead of long polling | Set `callbackUrl`, then re-fetch the result on receipt | [webhooks.md](reference/webhooks.md) |
 
 Every script supports `--help`.
 
@@ -58,6 +61,8 @@ Every script supports `--help`.
 - **`GET /verifications` requires a `since` query param.**
 - The `/document` endpoint returns both masked and unmasked PII in one response;
   default to masked unless full PII is genuinely needed.
+- Callback URLs are completion signals, not trusted final results; re-fetch the
+  verification with the authenticated API before deciding.
 
 ## Maintenance
 
