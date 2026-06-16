@@ -1,6 +1,6 @@
 # ATOP Agent Skill
 
-A portable agent skill for exercising the **Trusona AuthCloud ("ATOP")**
+A portable agent skill for exercising the **Trusona Account Takeover Protect (ATOP)**
 identity-verification APIs in real agentic workflows. It ships runnable `bash`
 scripts so an agent can *use* the API — create and poll verifications, run
 DMV/MNO driver-license ID matches, and pull documents and risk scores — instead

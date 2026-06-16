@@ -7,7 +7,7 @@ Authorization: Bearer <ATOP_TOKEN>
 ```
 
 The OpenAPI specs define no token-issuing endpoint — the JWT is **provisioned
-out-of-band** (from the Trusona AuthCloud dashboard / your account contact). The
+out-of-band** (from the Trusona Account Takeover Protect (ATOP) dashboard / your account contact). The
 skill never stores or transmits it anywhere except the `Authorization` header.
 
 ## Environment variables

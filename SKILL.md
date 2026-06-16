@@ -1,11 +1,11 @@
 ---
 name: atop-api
-description: Use when an agent needs to exercise the Trusona AuthCloud ("ATOP") identity-verification APIs — creating and polling verifications, running DMV/MNO driver-license ID matches, or pulling scanned documents and risk scores. Provides runnable bash scripts, not just docs.
+description: Use when an agent needs to exercise the Trusona Account Takeover Protect (ATOP) identity-verification APIs — creating and polling verifications, running DMV/MNO driver-license ID matches, or pulling scanned documents and risk scores. Provides runnable bash scripts, not just docs.
 ---
 
-# ATOP — Trusona AuthCloud identity-verification APIs
+# ATOP — Trusona Account Takeover Protect (ATOP) identity-verification APIs
 
-ATOP is Trusona's AuthCloud identity-verification platform. It exposes two APIs,
+ATOP is Trusona's Account Takeover Protect identity-verification platform. It exposes two APIs,
 both at `https://authcloud.trusona.net`, both authenticated with a Bearer JWT:
 
 1. **Verification API** (v2.2.0) — create a verification, the subject scans an ID
